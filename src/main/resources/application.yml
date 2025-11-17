@@ -1,0 +1,56 @@
+server:
+  port: ${PORT:8080}  # Render usa PORT automáticamente
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=require
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc.lob.non_contextual_creation: true
+    open-in-view: false
+
+  mail:
+    host: ${SPRING_MAIL_HOST}
+    port: ${SPRING_MAIL_PORT}
+    username: ${SPRING_MAIL_USERNAME}
+    password: ${SPRING_MAIL_PASSWORD}
+    properties:
+      mail.smtp.auth: ${SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE:true}
+
+  flyway:
+    enabled: false
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+    org.springframework.security: INFO
+  file:
+    name: logs/app.log
+
+security:
+  jwt:
+    secret: ${SECURITY_JWT_SECRET}
+    exp-minutes: ${SECURITY_JWT_EXP_MINUTES:120}
+
+recaptcha:
+  site-key: ${RECAPTCHA_SITE_KEY}
+  secret-key: ${RECAPTCHA_SECRET_KEY}
+
+otp:
+  exp-minutes: ${APP_OTP_EXP_MINUTES:5}
+  max-attempts: ${APP_OTP_MAX_ATTEMPTS:5}
+  resend-cooldown-seconds: ${APP_OTP_RESEND_COOLDOWN_SECONDS:60}
